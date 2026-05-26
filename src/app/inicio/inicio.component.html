@@ -1,0 +1,93 @@
+<header class="navbar">
+  <div class="logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+    Instituto Técnico
+    <span class="subtitulo-logo">Excelencia Educativa</span>
+  </div>
+  <nav class="nav-links">
+    <a routerLink="/">Cursos</a>
+    <a routerLink="/nosotros">Nosotros</a>
+    <a routerLink="/contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Transforma tu futuro con<br>educación de calidad</h1>
+    <p>Descubre nuestros programas técnicos y profesionales diseñados para el éxito</p>
+    <button class="btn-inscribete" (click)="scrollACursos()">Inscríbete Ahora</button>
+  </div>
+</section>
+
+<section id="seccion-cursos" class="cursos-section">
+  <h2 class="titulo-seccion">Explora Nuestros Cursos</h2>
+  <p class="subtitulo-seccion">Encuentra el programa perfecto para alcanzar tus metas profesionales</p>
+
+  <div class="grid-cursos">
+    @for (curso of listaCursos; track curso.titulo) {
+      <div class="tarjeta-curso">
+        <div class="etiquetas">
+          <span class="tag-categoria">{{ curso.categoria }}</span>
+          <span class="tag-vacantes">{{ curso.vacantes }} vacantes</span>
+        </div>
+
+        <h3>{{ curso.titulo }}</h3>
+        <p class="descripcion">{{ curso.descripcion }}</p>
+
+        <div class="detalles-tecnicos">
+          <div class="detalle-item">
+            <span class="detalle-label">Horario:</span>
+            <span class="detalle-valor">{{ curso.horario }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Duración:</span>
+            <span class="detalle-valor">{{ curso.duracion }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Inicio - Fin:</span>
+            <span class="detalle-valor">{{ curso.inicioFin }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Horas del Curso:</span>
+            <span class="detalle-valor">{{ curso.horasCurso }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Entorno:</span>
+            <span class="detalle-valor">{{ curso.entorno }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Sede:</span>
+            <span class="detalle-valor">{{ curso.sede }}</span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-label">Aula:</span>
+            <span class="detalle-valor">{{ curso.aula }}</span>
+          </div>
+          <div class="detalle-item ancho-completo">
+            <span class="detalle-label">Docente:</span>
+            <span class="detalle-valor">{{ curso.docente }}</span>
+          </div>
+        </div>
+
+        <div class="cursos-llevar">
+          <span class="detalle-label" style="display: block; margin-bottom: 8px;">Detalles de cursos a llevar:</span>
+          <ul>
+            @for (materia of curso.cursosLlevar; track materia) {
+              <li>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                {{ materia }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="precio-contenedor">
+          <div class="precio">S/ {{ curso.precio }}<span style="font-size: 14px; color: #64748b; font-weight: normal;">/mes</span></div>
+          <div style="font-size: 12px; color: #64748b;">Matrícula: S/ {{ curso.matricula }}</div>
+        </div>
+        
+        <button class="btn-matricular" (click)="seleccionarCursoYMatricular(curso)">Matricularme</button>
+      </div>
+    }
+  </div>
+</section>

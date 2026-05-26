@@ -1,0 +1,469 @@
+<div class="layout-fondo">
+  
+  <header class="header">
+    <div class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+      Instituto Técnico
+    </div>
+    <button class="btn-cancelar-header" (click)="cancelar()">Cancelar</button>
+  </header>
+
+  <div class="contenedor">
+    
+    <div class="tarjeta">
+      <div class="stepper-texto">
+        <span>Paso {{ pasoActual }} de 5</span>
+        <span>{{ (pasoActual - 1) * 20 }}% completado</span>
+      </div>
+      
+      <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin: 10px 0 20px 0; position: relative;">
+         <div [style.width.%]="pasoActual * 20" style="height: 100%; background: #2563eb; border-radius: 2px; position: absolute; top: 0; left: 0; transition: width 0.3s ease;"></div>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+        @for (i of [1,2,3,4,5]; track i) {
+          <div [style.background]="pasoActual >= i ? '#2563eb' : 'white'" 
+               [style.color]="pasoActual >= i ? 'white' : '#94a3b8'" 
+               [style.border]="pasoActual >= i ? 'none' : '1px solid #cbd5e1'" 
+               style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; z-index: 1;">
+            @if (pasoActual > i) {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            } @else {
+              <span>{{ i }}</span>
+            }
+          </div>
+        }
+      </div>
+      
+      <h2>
+        @if(pasoActual === 1){ Datos Personales }
+        @if(pasoActual === 2){ Datos Complementarios }
+        @if(pasoActual === 3){ ¿Cómo te informaste? }
+        @if(pasoActual === 4){ Declaraciones Juradas }
+        @if(pasoActual === 5){ Pago }
+      </h2>
+    </div>
+
+    <form [formGroup]="matriculaForm" class="tarjeta">
+      
+      @switch (pasoActual) {
+        
+        @case (1) {
+          <div formGroupName="datosPersonales">
+            <div class="contenedor-foto">
+              <input type="file" id="foto-upload" accept="image/*" (change)="onFotoSeleccionada($event)" hidden>
+              <label for="foto-upload" class="foto-perfil-label">
+                @if (fotoSeleccionada) { 
+                  <img [src]="fotoSeleccionada" class="foto-preview">
+                } @else { 
+                  <div class="foto-placeholder"><span>Foto</span></div> 
+                }
+                <div class="btn-subir-foto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></div>
+              </label>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo">
+                <label>Tipo de Documento <span class="asterisco">*</span></label>
+                <select formControlName="tipoDocumento">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  <option value="DNI">DNI</option>
+                  <option value="CE">Carnet de Extranjería</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>Número de Documento <span class="asterisco">*</span></label>
+                <input type="text" formControlName="numeroDocumento" placeholder="Ingrese documento">
+              </div>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo"><label>Apellido Paterno <span class="asterisco">*</span></label><input type="text" formControlName="apellidoPaterno" placeholder="Apellido paterno"></div>
+              <div class="campo"><label>Apellido Materno <span class="asterisco">*</span></label><input type="text" formControlName="apellidoMaterno" placeholder="Apellido materno"></div>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo"><label>Nombres <span class="asterisco">*</span></label><input type="text" formControlName="nombres" placeholder="Nombres"></div>
+              <div class="campo"><label>Segundo Nombre</label><input type="text" formControlName="segundoNombre" placeholder="Opcional"></div>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo">
+                <label>Estado Civil <span class="asterisco">*</span></label>
+                <select formControlName="estadoCivil">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  <option value="Soltero">Soltero(a)</option>
+                  <option value="Casado">Casado(a)</option>
+                  <option value="Viudo">Viudo(a)</option>
+                  <option value="Divorciado">Divorciado(a)</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>Sexo <span class="asterisco">*</span></label>
+                <select formControlName="sexo">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Femenino">Femenino</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo"><label>Fecha de Nacimiento <span class="asterisco">*</span></label><input type="date" formControlName="fechaNacimiento"></div>
+              <div class="campo"><label>Teléfono de Casa</label><input type="text" formControlName="telefonoCasa" placeholder="000-0000"></div>
+            </div>
+
+            <div class="campo ancho-completo"><label>Dirección <span class="asterisco">*</span></label><input type="text" formControlName="direccion" placeholder="Av. Principal"></div>
+            
+            <div class="grilla-3">
+              <div class="campo">
+                <label>Departamento <span class="asterisco">*</span></label>
+                <select formControlName="departamento">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  @for (depto of departamentosDisponibles; track depto) {
+                    <option [value]="depto">{{ depto }}</option>
+                  }
+                </select>
+              </div>
+              <div class="campo">
+                <label>Provincia <span class="asterisco">*</span></label>
+                <select formControlName="provincia">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  @for (prov of provinciasFiltradas; track prov) {
+                    <option [value]="prov">{{ prov }}</option>
+                  }
+                </select>
+              </div>
+              <div class="campo">
+                <label>Distrito <span class="asterisco">*</span></label>
+                <select formControlName="distrito">
+                  <option value="" disabled selected hidden>Seleccionar</option>
+                  @for (dist of distritosFiltrados; track dist) {
+                    <option [value]="dist">{{ dist }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="grilla-2">
+              <div class="campo"><label>Celular <span class="asterisco">*</span></label><input type="text" formControlName="celular" placeholder="999-999-999"></div>
+              <div class="campo"><label>Correo Electrónico <span class="asterisco">*</span></label><input type="email" formControlName="correo" placeholder="correo@ejemplo.com"></div>
+            </div>
+            <div class="campo ancho-completo"><label>Confirmar Correo <span class="asterisco">*</span></label><input type="email" formControlName="confirmarCorreo" placeholder="correo@ejemplo.com"></div>
+          </div>
+        }
+
+       @case (2) {
+  <div formGroupName="datosComplementarios">
+    <div class="campo ancho-completo">
+      <label>Colegio de Procedencia <span class="asterisco">*</span></label>
+      <input type="text" formControlName="nombreColegio" placeholder="Nombre del colegio">
+    </div>
+    
+    <div class="grilla-2">
+      <div class="campo">
+        <label>Tipo de Colegio <span class="asterisco">*</span></label>
+        <select formControlName="tipoColegio">
+          <option value="" disabled selected hidden>Seleccionar</option>
+          <option value="Privado">Privado</option>
+          <option value="Estatal">Estatal</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Año de Egreso <span class="asterisco">*</span></label>
+        <select formControlName="añoEgreso">
+          <option value="" disabled selected hidden>Seleccionar</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+    </div>
+    
+    <h3 class="subtitulo-form">Información de Matrícula</h3>
+    
+    <div class="campo ancho-completo">
+      <label>Carrera/Curso <span class="asterisco">*</span></label>
+      <select formControlName="carreraVirtual" [disabled]="cursoPreSeleccionado">
+        <option value="" disabled selected hidden>Seleccionar carrera</option>
+        @for (curso of cursosDisponibles; track curso.titulo) {
+          <option [value]="curso.titulo">{{ curso.titulo }} - {{ curso.categoria }}</option>
+        }
+      </select>
+      <!-- El mensaje SOLO se muestra si viene del catálogo -->
+      @if (cursoPreSeleccionado) {
+        <small style="color: #2563eb; font-size: 12px;">✓ Carrera seleccionada desde el catálogo</small>
+      }
+    </div>
+    
+    <div class="grilla-2">
+      <div class="campo">
+        <label>Modalidad de Estudio <span class="asterisco">*</span></label>
+        <select formControlName="entornoEstudio" [disabled]="cursoPreSeleccionado">
+          <option value="" disabled selected hidden>Seleccionar modalidad</option>
+          @for (entorno of entornosDisponibles; track entorno) {
+            <option [value]="entorno">{{ entorno }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label>Sede <span class="asterisco">*</span></label>
+        <select formControlName="sedeInstitucional" [disabled]="cursoPreSeleccionado">
+          <option value="" disabled selected hidden>Seleccionar sede</option>
+          @for (sede of sedesDisponibles; track sede) {
+            <option [value]="sede">{{ sede }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    
+    <div class="grilla-2">
+      <div class="campo">
+        <label>Turno/Horario <span class="asterisco">*</span></label>
+        <select formControlName="turnoDisponible">
+          <option value="" disabled selected hidden>Seleccionar turno</option>
+          @for (turno of turnosDisponibles; track turno) {
+            <option [value]="turno">{{ turno }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label>¿Discapacidad? <span class="asterisco">*</span></label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" formControlName="discapacidad" value="No"> No
+          </label>
+          <label class="radio-option">
+            <input type="radio" formControlName="discapacidad" value="Si"> Sí
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <div class="campo ancho-completo" style="margin-top: 25px;">
+      <label>Adjuntar DNI <span class="asterisco">*</span></label>
+      <input type="file" id="dni-upload" (change)="onFileSelected($event)" hidden>
+      <label for="dni-upload" class="upload-box">
+        <p class="upload-text">Click para seleccionar archivo</p>
+        @if (nombreArchivoDni) {
+          <p class="file-name">✓ {{ nombreArchivoDni }}</p>
+        }
+      </label>
+    </div>
+  </div>
+}
+        @case (3) {
+          <div formGroupName="encuesta">
+            <div class="alerta-info">Esta información ayuda a mejorar nuestros canales de comunicación.</div>
+            <h3 class="pregunta-encuesta">¿Cómo conociste la institución? <span class="asterisco">*</span></h3>
+            <div class="lista-opciones">
+              <label class="opcion-tarjeta"><input type="radio" formControlName="comoSeInformo" value="Redes"><span class="opcion-texto">Redes sociales</span></label>
+              <label class="opcion-tarjeta"><input type="radio" formControlName="comoSeInformo" value="Web"><span class="opcion-texto">Página web</span></label>
+              <label class="opcion-tarjeta"><input type="radio" formControlName="comoSeInformo" value="Recomendación"><span class="opcion-texto">Recomendación</span></label>
+            </div>
+          </div>
+        }
+
+        @case (4) {
+          <div formGroupName="declaraciones">
+            <div class="alerta-advertencia">Lee y acepta los términos para continuar.</div>
+            <div class="seccion-borde">
+              <div class="caja-scroll"><p>Términos y condiciones legales de la institución...</p></div>
+              <label class="checkbox-simple"><input type="checkbox" formControlName="aceptoTerminos"><span>Acepto términos y condiciones <span class="asterisco">*</span></span></label>
+            </div>
+          </div>
+        }
+
+        @case (5) {
+          <div formGroupName="pago">
+            @if (!mostrarTicket) {
+              <div>
+                <div class="alerta-exito">
+                  <div><strong>¡Último paso!</strong> Completa tu pago.</div>
+                </div>
+                
+                <div class="seccion-borde" style="background-color: #f8fafc;">
+                  <h3 class="pregunta-encuesta">Resumen de Pago</h3>
+                  <div class="fila-resumen">
+                    <span>Matrícula</span>
+                    <span>S/ {{ precioMatricula }}</span>
+                  </div>
+                  <div class="fila-resumen">
+                    <span>Primera mensualidad</span>
+                    <span>S/ {{ precioMensualidad }}</span>
+                  </div>
+                  <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 15px 0;">
+                  <div class="fila-resumen total-resumen">
+                    <span>Total a pagar</span>
+                    <span>S/ {{ totalPagar }}</span>
+                  </div>
+                </div>
+                
+                <h3 class="pregunta-encuesta">Método de Pago <span class="asterisco">*</span></h3>
+                
+                @if (!mostrarPasarelaPago) {
+                  <div class="grilla-2">
+                    <label class="radio-card" (click)="seleccionarMetodoPago('tarjeta')">
+                      <input type="radio" name="metodoPago" value="tarjeta">
+                      <span>💳 Tarjeta de Crédito/Débito</span>
+                    </label>
+                    <label class="radio-card" (click)="seleccionarMetodoPago('transferencia')">
+                      <input type="radio" name="metodoPago" value="transferencia">
+                      <span>🏦 Transferencia Bancaria</span>
+                    </label>
+                  </div>
+                }
+                
+                @if (mostrarPasarelaPago && metodoPagoSeleccionado === 'tarjeta') {
+                  <div class="pasarela-pago">
+                    <h4>Datos de la Tarjeta</h4>
+                    <div class="campo">
+                      <label>Número de Tarjeta</label>
+                      <input type="text" [value]="datosTarjeta.numero" (input)="formatearNumeroTarjeta($event)" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="campo">
+                      <label>Nombre del Titular</label>
+                      <input type="text" [(ngModel)]="datosTarjeta.nombre" [ngModelOptions]="{standalone: true}" placeholder="Como aparece en la tarjeta">
+                    </div>
+                    <div class="grilla-2">
+                      <div class="campo">
+                        <label>Fecha Expiración</label>
+                        <input type="text" [value]="datosTarjeta.expiracion" (input)="formatearExpiracion($event)" placeholder="MM/AA" maxlength="5">
+                      </div>
+                      <div class="campo">
+                        <label>CVV</label>
+                        <input type="password" [(ngModel)]="datosTarjeta.cvv" [ngModelOptions]="{standalone: true}" placeholder="123" maxlength="4">
+                      </div>
+                    </div>
+                    <div class="botones-pago">
+                      <button type="button" class="btn-secundario" (click)="mostrarPasarelaPago = false">Cancelar</button>
+                      <button type="button" class="btn-primario" (click)="procesarPagoTarjeta()">Pagar S/ {{ totalPagar }}</button>
+                    </div>
+                  </div>
+                }
+                
+                @if (mostrarPasarelaPago && metodoPagoSeleccionado === 'transferencia') {
+                  <div class="pasarela-pago">
+                    <h4>Datos para Transferencia</h4>
+                    <div class="datos-transferencia">
+                      <p><strong>Banco:</strong> Banco de Crédito del Perú (BCP)</p>
+                      <p><strong>Tipo de Cuenta:</strong> Cuenta Corriente</p>
+                      <p><strong>Número de Cuenta:</strong> 191-1234567-89</p>
+                      <p><strong>CCI:</strong> 002-191-00123456789-12</p>
+                      <p><strong>Titular:</strong> Instituto Técnico S.A.</p>
+                      <p><strong>RUC:</strong> 20512345678</p>
+                      <hr>
+                      <p><strong>Monto a pagar:</strong> S/ {{ totalPagar }}</p>
+                      <p><strong>Referencia:</strong> {{ 'MAT-' + fechaReferencia }}</p>
+                    </div>
+                    <div class="campo">
+                      <label>Número de Voucher/Operación</label>
+                      <input type="text" #voucher placeholder="Ingrese el número de operación" class="voucher-input">
+                    </div>
+                    <div class="botones-pago">
+                      <button type="button" class="btn-secundario" (click)="mostrarPasarelaPago = false">Cancelar</button>
+                      <button type="button" class="btn-primario" (click)="procesarPagoTransferencia()">Confirmar Transferencia</button>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+            
+            @if (mostrarTicket) {
+              <div class="ticket-container">
+                <div class="ticket">
+                  <div class="ticket-header">
+                    <h2>🎓 COMPROBANTE DE MATRÍCULA</h2>
+                    <p><strong>N° Ticket:</strong> {{ ticketGenerado.numeroTicket }}</p>
+                    <p><strong>Fecha:</strong> {{ ticketGenerado.fecha }}</p>
+                  </div>
+                  
+                  <div class="ticket-section">
+                    <h3>DATOS DEL ESTUDIANTE</h3>
+                    <div class="ticket-line">
+                      <span>Nombre:</span>
+                      <span>{{ ticketGenerado.estudiante.nombres }} {{ ticketGenerado.estudiante.apellidos }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Documento:</span>
+                      <span>{{ ticketGenerado.estudiante.tipoDocumento }}: {{ ticketGenerado.estudiante.numeroDocumento }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Correo:</span>
+                      <span>{{ ticketGenerado.estudiante.correo }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Celular:</span>
+                      <span>{{ ticketGenerado.estudiante.celular }}</span>
+                    </div>
+                  </div>
+                  
+                  <div class="ticket-section">
+                    <h3>DETALLES DE MATRÍCULA</h3>
+                    <div class="ticket-line">
+                      <span>Carrera:</span>
+                      <span>{{ ticketGenerado.matricula.carrera }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Modalidad:</span>
+                      <span>{{ ticketGenerado.matricula.modalidad }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Sede:</span>
+                      <span>{{ ticketGenerado.matricula.sede }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Turno:</span>
+                      <span>{{ ticketGenerado.matricula.turno }}</span>
+                    </div>
+                  </div>
+                  
+                  <div class="ticket-section">
+                    <h3>RESUMEN DE PAGO</h3>
+                    <div class="ticket-line">
+                      <span>Matrícula:</span>
+                      <span>S/ {{ ticketGenerado.pago.montoMatricula }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Primera Mensualidad:</span>
+                      <span>S/ {{ ticketGenerado.pago.montoMensualidad }}</span>
+                    </div>
+                    <div class="ticket-line total">
+                      <span>TOTAL PAGADO:</span>
+                      <span>S/ {{ ticketGenerado.pago.total }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Método de Pago:</span>
+                      <span>{{ ticketGenerado.pago.metodo }}</span>
+                    </div>
+                    <div class="ticket-line">
+                      <span>Fecha de Pago:</span>
+                      <span>{{ ticketGenerado.pago.fechaPago }}</span>
+                    </div>
+                  </div>
+                  
+                  <div class="ticket-footer">
+                    <p>¡Gracias por confiar en nosotros!</p>
+                    <p class="ticket-nota">Este comprobante es válido como constancia de matrícula.</p>
+                  </div>
+                  
+                  <button type="button" class="btn-cerrar-ticket" (click)="cerrarTicket()">Finalizar Matrícula</button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+
+      <div class="pie-formulario" [style.justify-content]="pasoActual > 1 ? 'space-between' : 'flex-end'">
+        @if (pasoActual > 1) { 
+          <button type="button" class="btn-anterior" (click)="anterior()">Anterior</button> 
+        }
+        @if (pasoActual < 5) { 
+          <button type="button" class="btn-siguiente" (click)="siguiente()">Siguiente ></button> 
+        }
+      </div>
+    </form>
+  </div>
+</div>
